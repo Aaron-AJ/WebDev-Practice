@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage User Classes</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .calendar-wrapper {
+      margin-top: 2rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      overflow-x: auto;
+      background-color: #fff;
+    }
+
+    .calendar-header {
+      display: flex;
+      background-color: #0077cc;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .time-header {
+      width: 60px;
+      background-color: #005fa3;
+    }
+
+    .day-header {
+      flex: 1;
+      padding: 8px 0;
+      border-left: 1px solid #005fa3;
+    }
+
+    .calendar-body {
+      display: flex;
+      max-height: 840px;
+      overflow-y: auto;
+    }
+
+    .time-column {
+      width: 60px;
+      background: #f3f3f3;
+      font-size: 12px;
+      text-align: right;
+      color: #777;
+    }
+
+    .time-column div {
+      height: 60px;
+      padding-right: 6px;
+      line-height: 60px;
+      box-sizing: border-box;
+    }
+
+    .calendar-grid {
+      display: flex;
+      flex: 1;
+      min-width: 700px;
+      background-color: #f9f9f9;
+    }
+
+    .day-column {
+      flex: 1;
+      border-left: 1px solid #ccc;
+      position: relative;
+      min-height: 840px;
+    }
+
+    .class-entry {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      background-color: #e6f7ff;
+      border: 1px solid #91d5ff;
+      border-radius: 4px;
+      padding: 4px;
+      font-size: 11px;
+      color: #333;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .class-entry button {
+      margin-top: 4px;
+      background-color: #ff4d4f;
+      border: none;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <script src="../js/navbar.js"></script>
+
+  <main class="my-classes-container">
+    <h2>👨‍🏫 Manage User Class Registrations</h2>
+
+    <form id="user-search-form" class="search-form">
+      <input type="text" id="search-username" placeholder="Enter username or email" required />
+      <button type="submit"><i class="fas fa-search"></i> Find User</button>
+    </form>
+
+    <div id="family-info" class="family-display" style="margin-top: 20px;"></div>
+
+    <div id="user-schedule">
+      <div id="user-header-container" style="display:none;">
+        <h3 id="user-header"></h3>
+        <div id="user-status-controls" style="margin-top: 10px;"></div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <label for="week-selector"><strong>📅 Select Week:</strong></label>
+        <input type="week" id="week-selector" />
+      </div>
+
+      <!-- 🗓️ Calendar Layout -->
+      <div class="calendar-wrapper">
+        <!-- Weekday headers -->
+        <div class="calendar-header">
+          <div class="time-header"></div>
+          <div class="day-header">Monday</div>
+          <div class="day-header">Tuesday</div>
+          <div class="day-header">Wednesday</div>
+          <div class="day-header">Thursday</div>
+          <div class="day-header">Friday</div>
+          <div class="day-header">Saturday</div>
+          <div class="day-header">Sunday</div>
+        </div>
+
+        <!-- Scrollable calendar grid -->
+        <div class="calendar-body">
+          <div class="time-column">
+            <div>06:00</div><div>07:00</div><div>08:00</div><div>09:00</div>
+            <div>10:00</div><div>11:00</div><div>12:00</div><div>13:00</div>
+            <div>14:00</div><div>15:00</div><div>16:00</div><div>17:00</div>
+            <div>18:00</div><div>19:00</div><div>20:00</div>
+          </div>
+          <div class="calendar-grid">
+            <!-- JS will inject 7x .day-column with data-date="YYYY-MM-DD" -->
+          </div>
+        </div>
+      </div>
+
+      <div id="calendar-message"></div>
+
+      <div style="margin: 20px 0;">
+        <input type="text" id="class-search" placeholder="🔍 Search for a class by name..." style="width: 100%; padding: 8px; font-size: 14px;">
+      </div>      
+
+      <h4>📚 Assignable Classes</h4>
+      <div id="assignable-classes" class="program-list"></div>
+    </div>
+
+    <h3>🗑️ All Programs (Danger Zone)</h3>
+    <div id="all-programs" class="program-list"></div>
+  </main>
+
+    <!-- somewhere in your HTML -->
+  <div id="notification-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <p id="notification-modal-message"></p>
+      <button id="notification-modal-close" class="ymca-button">OK</button>
+    </div>
+  </div>
+
+  <div id="reactivate-classes" class="reactivate-container">
+    <h3>🌀 Inactive Classes</h3>
+    <div id="inactive-class-list" class="program-grid"></div>
+  </div>
+
+  <footer class="ymca-footer">
+    <p>© 2025 YMCA. Empowering Communities. Building Healthy Lives.</p>
+  </footer>
+
+  <script src="../js/manage-user-classes.js"></script>
+</body>
+</html>

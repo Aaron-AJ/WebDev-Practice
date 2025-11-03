@@ -1,0 +1,682 @@
+/* General Page Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures full height */
+}
+
+/* YMCA Header */
+.ymca-header {
+    background: #004F9F; /* YMCA Blue */
+    color: white;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative; /* For sign-in button absolute positioning */
+}
+
+/* Smiley Face Logo Replacement */
+.ymca-header .logo {
+    font-size: 38px; /* Enlarged smiley face */
+}
+
+/* Top-right Sign In/Register Button */
+#signin-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #004F9F;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+#signin-button:hover {
+    background: #003B73;
+}
+
+/* Removed #logout-button rules entirely */
+
+/* YMCA Footer - Standardized Across All Pages */
+.ymca-footer {
+    background: #004F9F; /* YMCA Blue */
+    color: white !important; /* Ensures white text */
+    padding: 20px 0;
+    font-size: 15px;
+    text-align: center;
+    margin-top: auto; /* Pushes footer to the bottom */
+    width: 100%;
+}
+
+/* Ensures all footer text is white */
+.ymca-footer p {
+    color: white !important;
+    margin: 0;
+}
+
+/* Ensures page content fills available space before the footer */
+main {
+    flex: 1;
+}
+
+/* Registration Page Container */
+.registration-container {
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 50px auto;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading inside .registration-container */
+.registration-container h2 {
+    color: #004F9F;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* Description */
+.registration-description {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* General Containers */
+.signup-container, 
+.login-container, 
+.browse-container,
+.register-container,
+.staff-container {
+    width: 90%;
+    max-width: 600px;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 50px auto;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Heading Styles */
+h2 {
+    color: #004F9F;
+    margin-bottom: 18px;
+}
+
+/* Description Text */
+.staff-description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group label i {
+    margin-right: 8px;
+    color: #004F9F;
+}
+
+/* Input Fields */
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    transition: 0.3s ease-in-out;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: #004F9F;
+    outline: none;
+    box-shadow: 0px 0px 6px rgba(0, 79, 159, 0.5);
+}
+
+/* Textarea Styling */
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+  
+  /* Primary Buttons - YMCA Blue */
+  button.ymca-button, a.ymca-button {
+    background-color: #004F9F;
+    color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  button.ymca-button:hover, a.ymca-button:hover {
+    background-color: #003B73;
+    transform: scale(1.07);
+  }
+  
+
+/* Browse Page - Program Listings */
+.browse-container {
+    width: 85%;
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Program Cards */
+.program-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.program-list.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 150px; /* optional: gives it some space */
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.program-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    border-left: 6px solid #004F9F;
+    text-align: left;
+}
+
+.program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 7px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .program-list {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+}
+
+/* YMCA Navbar Styling */
+.ymca-navbar {
+    background-color: #004F9F;
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.ymca-navbar .nav-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.ymca-navbar .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.ymca-navbar .nav-links a,
+.ymca-navbar .nav-links button {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.ymca-navbar .nav-links button:hover,
+.ymca-navbar .nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* ======== Weekly Calendar View ======== */
+  
+  .time-column {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    color: #555;
+    padding: 10px 4px;
+  }
+  
+  .time-column div {
+    height: 60px;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+    padding-right: 4px;
+  }
+  
+  .day-column {
+    border-left: 1px solid #ccc;
+    position: relative;
+    padding-top: 30px;
+    min-height: 900px;
+  }
+  
+  .class-entry {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 5px;
+    background: #ffffff;
+    border-left: 4px solid #004F9F;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .class-entry button {
+    margin-top: 4px;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    background: #e74c3c;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  #member-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+    display: block;
+  }
+  
+  #member-list li {
+    background: #f0f4f9;
+    border: 1px solid #c6d3e3;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .member-badge {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #004F9F;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    line-height: 24px;
+    font-size: 0.85rem;
+  }
+  
+  .program-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .program-card {
+    background: #f0f4f9;
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  #register-btn {
+    all: unset;
+    display: inline-block;
+  }
+  
+  #register-btn.ymca-button {
+    background-color: #004F9F;
+    color: white;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  #register-btn.ymca-button:hover {
+    background-color: #003B73;
+    transform: scale(1.05);
+  }
+
+  .family-account-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .member-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .member-list li {
+    background: #f5faff;
+    border: 2px solid #004F9F;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .member-list li button {
+    background-color: #e74c3c;
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .member-list li button:hover {
+    background-color: #c0392b;
+  }  
+  
+
+/* ========== YMCA BUTTON BASE STYLES ========== */
+.ymca-button,
+button.ymca-button,
+a.ymca-button {
+  display: inline-block;
+  background-color: #004F9F;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ========== Hover Effect ========== */
+.ymca-button:hover,
+button.ymca-button:hover,
+a.ymca-button:hover {
+  background-color: #003B73;
+  transform: scale(1.05);
+}
+
+/* ========== Danger / Delete Button Variant ========== */
+.danger-button {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.danger-button:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+#inactive-class-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-items: center;
+}
+
+.program-card.inactive {
+  background: #f0f4f9;
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+/* === Calendar Header (Weekday Titles Above) === */
+.calendar-wrapper {
+  margin-top: 2rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow-x: auto;
+  background-color: #fff;
+}
+
+.calendar-header {
+  display: flex;
+  background-color: #0077cc;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.time-header {
+  width: 60px;
+  background-color: #005fa3;
+}
+
+.day-header {
+  flex: 1;
+  padding: 8px 0;
+  border-left: 1px solid #005fa3;
+}
+
+/* === Calendar Grid Below === */
+.calendar-body {
+  display: flex;
+  max-height: 840px; /* Scrollable height from 6am–8pm */
+  overflow-y: auto;
+}
+
+.time-column {
+  width: 60px;
+  background: #f3f3f3;
+  font-size: 12px;
+  text-align: right;
+  color: #777;
+}
+
+.time-column div {
+  height: 60px; /* 1 hour = 60px */
+  padding-right: 6px;
+  line-height: 60px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #eee;
+}
+
+.calendar-grid {
+  display: flex;
+  flex: 1;
+  min-width: 700px;
+  background-color: #f9f9f9;
+}
+
+.day-column {
+  flex: 1;
+  border-left: 1px solid #ccc;
+  position: relative;
+  min-height: 840px;
+}
+
+.class-entry {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 4px;
+  padding: 4px;
+  font-size: 11px;
+  color: #333;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.class-entry button {
+  margin-top: 4px;
+  background-color: #ff4d4f;
+  border: none;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.dependent-card {
+  border: 2px solid #2962ff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background-color: #f9f9f9;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dependent-header {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.class-list {
+  margin-left: 1rem;
+  font-size: 0.95rem;
+  list-style-type: disc;
+}
+
+.class-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.class-dropdown {
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.ymca-button,
+.danger-button,
+.success-button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.danger-button {
+  background-color: #e53935;
+  color: white;
+}
+
+.success-button {
+  background-color: #43a047;
+  color: white;
+}
+
+.ymca-button {
+  background-color: #3949ab;
+  color: white;
+}
+.class-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ymca-navbar .logo {
+  font-size: 1.5rem;      
+  font-weight: bold;
+  color: #fff;             
+  text-decoration: none;
+  padding-right: 1rem;
+}
+
+
